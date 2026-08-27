@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hichip-lan-python"
+version = "0.1.0"
+description = "Pure Python direct-LAN client and recording tools for HiChip cameras"
+readme = "README.md"
+requires-python = ">=3.9"
+
+[project.optional-dependencies]
+motion = [
+    "numpy>=1.24,<3",
+    "opencv-python-headless>=4.8,<5",
+]
+
+[project.scripts]
+hichip-login = "probe_login:main"
+hichip-download = "download_records:main"
+hichip-convert = "convert_hxv:main"
+hichip-motion = "detect_motion:main"
+
+[tool.setuptools]
+packages = ["hichip"]
+py-modules = ["probe_login", "download_records", "convert_hxv", "detect_motion"]
